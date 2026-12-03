@@ -1,0 +1,13 @@
+plugins { id 'com.android.application' }
+
+android {
+    namespace 'io.github.h1tikzkstar.goida'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'io.github.h1tikzkstar.goida'
+        minSdk 23
+        targetSdk 35
+        versionCode 1
+        versionName '1.0'
+    }
+}
