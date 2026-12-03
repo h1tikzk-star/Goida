@@ -41,19 +41,19 @@ function render(){
  document.querySelectorAll(".day").forEach((b,i)=>b.setAttribute("aria-pressed",String(i===selected)));
  const data=daysData[selected];$("lessons").innerHTML="";$("bells").innerHTML="";
  data.lessons.forEach((name,i)=>{const s=slots[i];const row=document.createElement("div");row.className="lesson";row.id="lesson"+i;row.innerHTML='<span class="num">'+(i+1)+'</span><span class="subject"></span><span class="times">'+fmt(s.start)+'–'+fmt(s.end)+'</span>';row.querySelector(".subject").textContent=name;$("lessons").append(row)});
- slots.forEach((s,i)=>{const row=document.createElement("div");row.className="bell";row.innerHTML='<span><strong>'+(i+1)+'-й урок</strong><br><span class="kind">'+fmt(s.start)+'–'+fmt(s.end)+'</span></span><strong>'+(i===7?'Последний':(i===2?'Перемена 20 мин':'Перемена 10 мин'))+'</strong>';$("bells").append(row)});
+ slots.slice(0,data.lessons.length).forEach((s,i)=>{const row=document.createElement("div");row.className="bell";row.innerHTML='<span><strong>'+(i+1)+'-й урок</strong><br><span class="kind">'+fmt(s.start)+'–'+fmt(s.end)+'</span></span><strong>'+(i===7?'Последний':(i===2?'Перемена 20 мин':'Перемена 10 мин'))+'</strong>';$("bells").append(row)});
 }
 const nav=$("days");daysData.forEach((d,i)=>{const b=document.createElement("button");b.className="day";b.textContent=d.day;b.setAttribute("aria-pressed","false");b.onclick=()=>{selected=i;render();tick()};nav.append(b)});
 function tick(){
  const now=new Date(), minute=now.getHours()*60+now.getMinutes(), sec=now.getSeconds();
  $("today").textContent=now.toLocaleDateString("ru-RU",{weekday:"long",day:"numeric",month:"long"});
- const current=slots.findIndex(s=>minute>=s.start&&minute<s.end);
+ const todaysSlots=slots.slice(0,daysData[selected].lessons.length);\n const current=todaysSlots.findIndex(s=>minute>=s.start&&minute<s.end);
  let target=null,label="";
  if(current>=0){target=slots[current].end*60;label="До конца "+(current+1)+"-го урока";$("nextText").textContent="Следующий звонок — перемена"}
- else {const next=slots.findIndex(s=>s.start*1>minute);if(next>=0){target=slots[next].start*60;label="До начала "+(next+1)+"-го урока";$("nextText").textContent="Скоро начнётся "+(next+1)+"-й урок"}else{$("nextText").textContent="Уроки на сегодня закончились";label="До следующего учебного дня"}}
+ else {const next=todaysSlots.findIndex(s=>s.start>minute);if(next>=0){target=slots[next].start*60;label="До начала "+(next+1)+"-го урока";$("nextText").textContent="Скоро начнётся "+(next+1)+"-й урок"}else{$("nextText").textContent="Уроки на сегодня закончились";label="До следующего учебного дня"}}
  $("countLabel").textContent=label;
  if(target!==null){let remain=Math.max(0,target-(minute*60+sec));$("timer").textContent=String(Math.floor(remain/60)).padStart(2,"0")+":"+String(remain%60).padStart(2,"0")}else{$("timer").textContent="—"}
- slots.forEach((s,i)=>{const el=$("lesson"+i);if(el)el.classList.toggle("active",selected===(new Date().getDay()+6)%7&&minute>=s.start&&minute<s.end)});
+ todaysSlots.forEach((s,i)=>{const el=$("lesson"+i);if(el)el.classList.toggle("active",selected===(new Date().getDay()+6)%7&&minute>=s.start&&minute<s.end)});
 }
 render();tick();setInterval(tick,1000);
 </script></body></html>
