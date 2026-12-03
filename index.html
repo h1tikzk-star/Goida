@@ -41,7 +41,7 @@ function render(){
  document.querySelectorAll(".day").forEach((b,i)=>b.setAttribute("aria-pressed",String(i===selected)));
  const data=daysData[selected];$("lessons").innerHTML="";$("bells").innerHTML="";
  data.lessons.forEach((name,i)=>{const s=slots[i];const row=document.createElement("div");row.className="lesson";row.id="lesson"+i;row.innerHTML='<span class="num">'+(i+1)+'</span><span class="subject"></span><span class="times">'+fmt(s.start)+'–'+fmt(s.end)+'</span>';row.querySelector(".subject").textContent=name;$("lessons").append(row)});
- slots.slice(0,data.lessons.length).forEach((s,i)=>{const row=document.createElement("div");row.className="bell";row.innerHTML='<span><strong>'+(i+1)+'-й урок</strong><br><span class="kind">'+fmt(s.start)+'–'+fmt(s.end)+'</span></span><strong>'+(i===7?'Последний':(i===2?'Перемена 20 мин':'Перемена 10 мин'))+'</strong>';$("bells").append(row)});
+ slots.slice(0,data.lessons.length).forEach((s,i)=>{const row=document.createElement("div");row.className="bell";row.innerHTML="<span><strong>"+(i+1)+"-й урок</strong><br><span class='kind'>"+fmt(s.start)+"–"+fmt(s.end)+"</span></span><strong>"+(i===7?"Последний":i===2?"Перемена 20 мин":"Перемена 10 мин")+"</strong>";$("bells").append(row)});
 }
 const nav=$("days");daysData.forEach((d,i)=>{const b=document.createElement("button");b.className="day";b.textContent=d.day;b.setAttribute("aria-pressed","false");b.onclick=()=>{selected=i;render();tick()};nav.append(b)});
 function tick(){
