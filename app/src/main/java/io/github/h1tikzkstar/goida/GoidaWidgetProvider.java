@@ -8,6 +8,7 @@ import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
 import android.widget.RemoteViews;
+import java.text.SimpleDateFormat;
 import java.util.Calendar;
 import java.util.Locale;
 
@@ -57,14 +58,9 @@ public class GoidaWidgetProvider extends AppWidgetProvider {
         boolean weekend = dow == Calendar.SATURDAY || dow == Calendar.SUNDAY;
         int day = weekend ? 0 : dow - Calendar.MONDAY;
         int minute = now.get(Calendar.HOUR_OF_DAY) * 60 + now.get(Calendar.MINUTE);
-        int scheduleMinute = weekend ? -1 : minute;
 
-        int active = -1;
-        int next = -1;
-        for (int i = 0; i < 8; i++) {
-            if (!DATA[day][i].isEmpty() && scheduleMinute >= START[i] && scheduleMinute < END[i]) active = i;
-            if (next < 0 && !DATA[day][i].isEmpty() && START[i] > scheduleMinute) next = i;
-        }
+        String date = new SimpleDateFormat("EEE, d MMM", new Locale("ru")).format(now).toUpperCase(new Locale("ru"));
+        v.setTextViewText(R.id.widgetDay, "GOIDA · 8Б     " + date);
 
         StringBuilder lessons = new StringBuilder();
         StringBuilder bells = new StringBuilder();
@@ -74,53 +70,30 @@ public class GoidaWidgetProvider extends AppWidgetProvider {
             if (passed || subject.isEmpty()) {
                 lessons.append("\u00A0\n");
             } else {
-                lessons.append(i == active ? "▶ " : "").append(i + 1).append(". ").append(subject).append("\n");
+                lessons.append(i + 1).append(". ").append(subjectIcon(subject)).append(" ").append(subject).append("\n");
             }
             bells.append(i + 1).append(". ").append(time(START[i])).append("–").append(time(END[i])).append("\n");
         }
 
-        v.setTextViewText(R.id.widgetDay, weekend ? "Пн" : DAYS[day]);
         v.setTextViewText(R.id.lessonsText, lessons.toString());
         v.setTextViewText(R.id.bellsText, bells.toString());
 
-        int target = -1;
-        String label;
-        if (active >= 0) {
-            target = END[active];
-            label = "До конца урока " + (active + 1);
-        } else if (next >= 0) {
-            target = START[next];
-            label = "До урока " + (next + 1);
-        } else {
-            label = "Уроки закончились";
-        }
-
-        String focusSubject = active >= 0 ? DATA[day][active] : (next >= 0 ? DATA[day][next] : "");
-        v.setInt(R.id.widgetRoot, "setBackgroundColor", subjectBackground(focusSubject));
-        v.setTextViewText(R.id.nextText, label);
-
-        if (target >= 0) {
-            Calendar targetTime = (Calendar) now.clone();
-            if (weekend) {
-                int daysUntilMonday = dow == Calendar.SATURDAY ? 2 : 1;
-                targetTime.add(Calendar.DAY_OF_YEAR, daysUntilMonday);
+        String focusSubject = "";
+        for (int i = 0; i < 8; i++) {
+            if (!DATA[day][i].isEmpty() && minute >= START[i] && minute < END[i]) {
+                focusSubject = DATA[day][i];
+                break;
             }
-            targetTime.set(Calendar.HOUR_OF_DAY, target / 60);
-            targetTime.set(Calendar.MINUTE, target % 60);
-            targetTime.set(Calendar.SECOND, 0);
-            targetTime.set(Calendar.MILLISECOND, 0);
-
-            long remaining = Math.max(0, targetTime.getTimeInMillis() - now.getTimeInMillis());
-            long totalMinutes = (remaining + 59999) / 60000;
-            long hours = totalMinutes / 60;
-            long minutes = totalMinutes % 60;
-            String timer = hours > 0
-                    ? String.format(Locale.getDefault(), "%d ч %02d м", hours, minutes)
-                    : String.format(Locale.getDefault(), "%d мин", minutes);
-            v.setTextViewText(R.id.countdown, timer);
-        } else {
-            v.setTextViewText(R.id.countdown, "—");
         }
+        if (focusSubject.isEmpty()) {
+            for (int i = 0; i < 8; i++) {
+                if (!DATA[day][i].isEmpty() && START[i] > minute) {
+                    focusSubject = DATA[day][i];
+                    break;
+                }
+            }
+        }
+        v.setInt(R.id.widgetRoot, "setBackgroundColor", subjectBackground(focusSubject));
 
         Intent open = new Intent(context, MainActivity.class);
         PendingIntent pi = PendingIntent.getActivity(context, 0, open,
@@ -129,8 +102,27 @@ public class GoidaWidgetProvider extends AppWidgetProvider {
         manager.updateAppWidget(id, v);
     }
 
+    private static String subjectIcon(String subject) {
+        String s = subject.toLowerCase(new Locale("ru"));
+        if (s.contains("физкульт")) return "🏃";
+        if (s.contains("геом") || s.contains("алг") || s.contains("мат")) return "📐";
+        if (s.contains("рус") || s.contains("лит")) return "📚";
+        if (s.contains("ист")) return "🏛";
+        if (s.contains("хим")) return "🧪";
+        if (s.contains("физика")) return "⚛";
+        if (s.contains("биол")) return "🌿";
+        if (s.contains("географ")) return "🌍";
+        if (s.contains("музык")) return "🎵";
+        if (s.contains("обж")) return "🧭";
+        if (s.contains("англ")) return "🔤";
+        if (s.contains("инфо")) return "💻";
+        if (s.contains("технолог")) return "🛠";
+        if (s.contains("стат")) return "📊";
+        return "📘";
+    }
+
     private static int subjectBackground(String subject) {
-        String s = subject.toLowerCase(Locale.ROOT);
+        String s = subject.toLowerCase(new Locale("ru"));
         if (s.contains("физкульт")) return 0xFF244A3B;
         if (s.contains("геом") || s.contains("алг") || s.contains("мат")) return 0xFF193B5A;
         if (s.contains("рус") || s.contains("лит") || s.contains("ист")) return 0xFF443047;
