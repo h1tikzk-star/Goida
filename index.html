@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101827">
+<title>Расписание 8Б</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1220;--panel:#131e30;--panel2:#1a2940;--line:#2b3b54;--muted:#9aabc2;--text:#f4f7fb;--accent:#8bd5ca;--blue:#8eb8ff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#1d3550 0,transparent 42%),var(--bg);color:var(--text);font:16px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+main{max-width:1000px;margin:auto;padding:28px 18px 48px}.top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:22px}.eyebrow{color:var(--accent);font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:700}h1{font-size:clamp(28px,5vw,42px);line-height:1.1;margin:6px 0}.date{color:var(--muted);font-size:14px}.pill{border:1px solid var(--line);border-radius:999px;padding:8px 13px;color:var(--blue);font-size:13px;white-space:nowrap}
+.days{display:flex;gap:8px;overflow:auto;padding:2px 0 16px}.day{border:1px solid var(--line);background:var(--panel);color:var(--muted);border-radius:12px;padding:10px 15px;cursor:pointer;font:inherit;white-space:nowrap}.day[aria-pressed=true]{background:var(--accent);color:#10202a;border-color:var(--accent);font-weight:750}
+.layout{display:grid;grid-template-columns:1.15fr .85fr;gap:16px}.panel{background:linear-gradient(160deg,#17263b,var(--panel));border:1px solid var(--line);border-radius:20px;padding:20px;min-width:0}.panel h2{font-size:18px;margin:0 0 15px}.lesson{display:grid;grid-template-columns:38px 1fr auto;gap:12px;align-items:center;padding:12px 10px;border-bottom:1px solid #293950}.lesson:last-child{border:0}.num{width:30px;height:30px;border-radius:9px;background:var(--panel2);display:grid;place-items:center;color:var(--blue);font-weight:700;font-size:13px}.subject{font-weight:600}.room{font-size:12px;color:var(--muted);text-align:right}.times{font-variant-numeric:tabular-nums;color:var(--muted);font-size:13px;white-space:nowrap}.lesson.active{background:#1d3b46;border:1px solid #3e827e;border-radius:12px;color:#fff}.lesson.active .num{background:var(--accent);color:#10202a}.bell{display:flex;justify-content:space-between;gap:12px;padding:12px 4px;border-bottom:1px solid #293950}.bell:last-child{border:0}.bell strong{font-variant-numeric:tabular-nums}.kind{font-size:12px;color:var(--muted)}.count{grid-column:1/-1;background:linear-gradient(120deg,#1c3c4a,#1a2b45);border:1px solid #31566a;border-radius:20px;padding:20px;display:flex;align-items:center;justify-content:space-between;gap:14px}.count small{color:#b4c8d8}.count strong{display:block;font-size:clamp(32px,7vw,48px);font-variant-numeric:tabular-nums;letter-spacing:.03em}.next{font-weight:650}.note{font-size:12px;color:var(--muted);margin:16px 3px 0}.empty{color:var(--muted);padding:16px 8px}
+@media(max-width:700px){main{padding:22px 13px 36px}.layout{grid-template-columns:1fr}.count{grid-column:auto}.top{align-items:flex-start}.panel{padding:16px}}
+</style>
+</head>
+<body><main>
+<header class="top"><div><div class="eyebrow">Школьный таймер</div><h1>Расписание 8Б</h1><div class="date" id="today"></div></div><div class="pill">40 минут · перемены 10 минут</div></header>
+<nav class="days" id="days" aria-label="Дни недели"></nav>
+<section class="layout">
+<article class="panel"><h2>Уроки на день</h2><div id="lessons"></div></article>
+<article class="panel"><h2>Время звонков</h2><div id="bells"></div></article>
+<section class="count"><div><small id="countLabel">До следующего звонка</small><div class="next" id="nextText">Загрузка…</div></div><strong id="timer">--:--</strong></section>
+</section>
+<p class="note">Расписание предметов перенесено с фотографии. Названия дней недели и порядок уроков можно изменить в коде; время звонков рассчитывается автоматически от 08:00.</p>
+</main>
+<script>
+const daysData=[
+{day:"Пн",lessons:["Русский язык","Литература","Алгебра / информатика","Химия","Химия","География","Технология"]},
+{day:"Вт",lessons:["Биология","Биология","География","Информатика / английский","Английский язык","Английский / геометрия","Русский язык"]},
+{day:"Ср",lessons:["Физкультура","Физкультура","История","Алгебра / биология","Алгебра / английский","МПС / алгебра","Алгебра (практика)","Геометрия"]},
+{day:"Чт",lessons:["Геометрия","Геометрия / английский","Музыка","История","История","ОБЖ"]},
+{day:"Пт",lessons:["Русский язык","Литература","Физика","Физика","Статистика / английский","Английский / статистика","Геометрия (практика)","Геометрия (практика)"]}
+];
+const start=8*60, lesson=40, shortBreak=10, longBreak=20;
+const slots=[];let cursor=start;
+for(let i=0;i<8;i++){slots.push({start:cursor,end:cursor+lesson});cursor+=lesson+(i===2?longBreak:shortBreak)}
+const fmt=m=>String(Math.floor(m/60)).padStart(2,"0")+":"+String(m%60).padStart(2,"0");
+let selected=(new Date().getDay()+6)%7;if(selected>4)selected=0;
+const $=id=>document.getElementById(id);
+function render(){
+ document.querySelectorAll(".day").forEach((b,i)=>b.setAttribute("aria-pressed",String(i===selected)));
+ const data=daysData[selected];$("lessons").innerHTML="";$("bells").innerHTML="";
+ data.lessons.forEach((name,i)=>{const s=slots[i];const row=document.createElement("div");row.className="lesson";row.id="lesson"+i;row.innerHTML='<span class="num">'+(i+1)+'</span><span class="subject"></span><span class="times">'+fmt(s.start)+'–'+fmt(s.end)+'</span>';row.querySelector(".subject").textContent=name;$("lessons").append(row)});
+ slots.forEach((s,i)=>{const row=document.createElement("div");row.className="bell";row.innerHTML='<span><strong>'+(i+1)+'-й урок</strong><br><span class="kind">Звонок на урок</span></span><strong>'+fmt(s.start)+'</strong>';$("bells").append(row)});
+}
+const nav=$("days");daysData.forEach((d,i)=>{const b=document.createElement("button");b.className="day";b.textContent=d.day;b.setAttribute("aria-pressed","false");b.onclick=()=>{selected=i;render();tick()};nav.append(b)});
+function tick(){
+ const now=new Date(), minute=now.getHours()*60+now.getMinutes(), sec=now.getSeconds();
+ $("today").textContent=now.toLocaleDateString("ru-RU",{weekday:"long",day:"numeric",month:"long"});
+ const current=slots.findIndex(s=>minute>=s.start&&minute<s.end);
+ let target=null,label="";
+ if(current>=0){target=slots[current].end*60;label="До конца "+(current+1)+"-го урока";$("nextText").textContent="Следующий звонок — перемена"}
+ else {const next=slots.findIndex(s=>s.start*1>minute);if(next>=0){target=slots[next].start*60;label="До начала "+(next+1)+"-го урока";$("nextText").textContent="Скоро начнётся "+(next+1)+"-й урок"}else{$("nextText").textContent="Уроки на сегодня закончились";label="До следующего учебного дня"}}
+ $("countLabel").textContent=label;
+ if(target!==null){let remain=Math.max(0,target-(minute*60+sec));$("timer").textContent=String(Math.floor(remain/60)).padStart(2,"0")+":"+String(remain%60).padStart(2,"0")}else{$("timer").textContent="—"}
+ slots.forEach((s,i)=>{const el=$("lesson"+i);if(el)el.classList.toggle("active",selected===(new Date().getDay()+6)%7&&minute>=s.start&&minute<s.end)});
+}
+render();tick();setInterval(tick,1000);
+</script></body></html>
