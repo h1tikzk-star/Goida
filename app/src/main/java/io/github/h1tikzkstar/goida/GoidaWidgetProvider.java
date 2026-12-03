@@ -87,12 +87,12 @@ public class GoidaWidgetProvider extends AppWidgetProvider {
         String label;
         if (active >= 0) {
             target = END[active];
-            label = "До конца урока " + (active + 1);
+            label = "ТАЙМЕР";
         } else if (next >= 0) {
             target = START[next];
-            label = weekend ? "До понедельника" : "До урока " + (next + 1);
+            label = "ТАЙМЕР";
         } else {
-            label = "Уроки закончились";
+            label = "ТАЙМЕР";
         }
 
         v.setTextViewText(R.id.nextText, label);
