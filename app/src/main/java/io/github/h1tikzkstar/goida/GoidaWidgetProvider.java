@@ -87,15 +87,18 @@ public class GoidaWidgetProvider extends AppWidgetProvider {
         String label;
         if (active >= 0) {
             target = END[active];
-            label = "ТАЙМЕР";
+            label = "До конца урока " + (active + 1);
         } else if (next >= 0) {
             target = START[next];
-            label = "ТАЙМЕР";
+            label = "До урока " + (next + 1);
         } else {
-            label = "ТАЙМЕР";
+            label = "Уроки закончились";
         }
 
+        String focusSubject = active >= 0 ? DATA[day][active] : (next >= 0 ? DATA[day][next] : "");
+        v.setInt(R.id.widgetRoot, "setBackgroundColor", subjectBackground(focusSubject));
         v.setTextViewText(R.id.nextText, label);
+
         if (target >= 0) {
             Calendar targetTime = (Calendar) now.clone();
             if (weekend) {
@@ -124,6 +127,19 @@ public class GoidaWidgetProvider extends AppWidgetProvider {
                 PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
         v.setOnClickPendingIntent(R.id.widgetRoot, pi);
         manager.updateAppWidget(id, v);
+    }
+
+    private static int subjectBackground(String subject) {
+        String s = subject.toLowerCase(Locale.ROOT);
+        if (s.contains("физкульт")) return 0xFF244A3B;
+        if (s.contains("геом") || s.contains("алг") || s.contains("мат")) return 0xFF193B5A;
+        if (s.contains("рус") || s.contains("лит") || s.contains("ист")) return 0xFF443047;
+        if (s.contains("хим") || s.contains("физика")) return 0xFF17464B;
+        if (s.contains("биол") || s.contains("географ")) return 0xFF294536;
+        if (s.contains("музык") || s.contains("обж")) return 0xFF403252;
+        if (s.contains("англ") || s.contains("инфо") || s.contains("технолог")) return 0xFF304052;
+        if (s.contains("стат")) return 0xFF3D3A27;
+        return 0xFF162433;
     }
 
     private void scheduleNext(Context context) {
