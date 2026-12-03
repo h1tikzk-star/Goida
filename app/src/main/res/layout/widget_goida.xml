@@ -4,7 +4,7 @@
     android:layout_height="match_parent"
     android:orientation="vertical"
     android:padding="5dp"
-    android:background="#E9162433">
+    android:background="#162433">
 
     <TextView
         android:id="@+id/widgetDay"
@@ -12,9 +12,9 @@
         android:layout_height="wrap_content"
         android:gravity="end"
         android:text="ПН"
-        android:textColor="#8BD5CA"
+        android:textColor="#A6E5DB"
         android:textStyle="bold"
-        android:textSize="9sp"
+        android:textSize="9.5sp"
         android:includeFontPadding="false"/>
 
     <LinearLayout
@@ -22,7 +22,7 @@
         android:layout_height="0dp"
         android:layout_weight="1"
         android:orientation="horizontal"
-        android:paddingTop="3dp">
+        android:paddingTop="2dp">
         <LinearLayout
             android:layout_width="0dp"
             android:layout_height="match_parent"
@@ -33,9 +33,9 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="УРОКИ"
-                android:textColor="#8BD5CA"
+                android:textColor="#A6E5DB"
                 android:textStyle="bold"
-                android:textSize="9sp"
+                android:textSize="9.5sp"
                 android:includeFontPadding="false"/>
             <TextView
                 android:id="@+id/lessonsText"
@@ -43,10 +43,11 @@
                 android:layout_height="wrap_content"
                 android:gravity="top"
                 android:lineSpacingExtra="0dp"
+                android:lineSpacingMultiplier="0.92"
                 android:includeFontPadding="false"
                 android:text="Загрузка…"
                 android:textColor="#F4F7FB"
-                android:textSize="9sp"/>
+                android:textSize="9.5sp"/>
         </LinearLayout>
         <LinearLayout
             android:layout_width="0dp"
@@ -58,9 +59,9 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="ЗВОНКИ"
-                android:textColor="#8BD5CA"
+                android:textColor="#A6E5DB"
                 android:textStyle="bold"
-                android:textSize="9sp"
+                android:textSize="9.5sp"
                 android:includeFontPadding="false"/>
             <TextView
                 android:id="@+id/bellsText"
@@ -68,9 +69,10 @@
                 android:layout_height="wrap_content"
                 android:gravity="top"
                 android:lineSpacingExtra="0dp"
+                android:lineSpacingMultiplier="0.92"
                 android:includeFontPadding="false"
-                android:textColor="#B9C8D8"
-                android:textSize="9sp"/>
+                android:textColor="#D3DFEA"
+                android:textSize="9.5sp"/>
         </LinearLayout>
     </LinearLayout>
 
@@ -85,10 +87,10 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:text="ТАЙМЕР"
-            android:textColor="#8BD5CA"
+            android:text="До урока"
+            android:textColor="#A6E5DB"
             android:textStyle="bold"
-            android:textSize="9sp"
+            android:textSize="9.5sp"
             android:includeFontPadding="false"/>
         <TextView
             android:id="@+id/countdown"
@@ -96,7 +98,7 @@
             android:layout_height="wrap_content"
             android:text="—"
             android:textColor="#FFFFFF"
-            android:textSize="12sp"
+            android:textSize="13sp"
             android:textStyle="bold"
             android:includeFontPadding="false"/>
     </LinearLayout>
