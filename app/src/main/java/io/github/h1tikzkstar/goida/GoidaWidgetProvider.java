@@ -80,8 +80,8 @@ public class GoidaWidgetProvider extends AppWidgetProvider {
         }
 
         v.setTextViewText(R.id.widgetDay, weekend ? "Пн" : DAYS[day]);
-        v.setTextViewText(R.id.lessonsText, lessons.toString().trim());
-        v.setTextViewText(R.id.bellsText, bells.toString().trim());
+        v.setTextViewText(R.id.lessonsText, lessons.toString());
+        v.setTextViewText(R.id.bellsText, bells.toString());
 
         int target = -1;
         String label;
