@@ -47,7 +47,8 @@ const nav=$("days");daysData.forEach((d,i)=>{const b=document.createElement("but
 function tick(){
  const now=new Date(), minute=now.getHours()*60+now.getMinutes(), sec=now.getSeconds();
  $("today").textContent=now.toLocaleDateString("ru-RU",{weekday:"long",day:"numeric",month:"long"});
- const todaysSlots=slots.slice(0,daysData[selected].lessons.length);\n const current=todaysSlots.findIndex(s=>minute>=s.start&&minute<s.end);
+ const todaysSlots=slots.slice(0,daysData[selected].lessons.length);
+ const current=todaysSlots.findIndex(s=>minute>=s.start&&minute<s.end);
  let target=null,label="";
  if(current>=0){target=slots[current].end*60;label="До конца "+(current+1)+"-го урока";$("nextText").textContent="Следующий звонок — перемена"}
  else {const next=todaysSlots.findIndex(s=>s.start>minute);if(next>=0){target=slots[next].start*60;label="До начала "+(next+1)+"-го урока";$("nextText").textContent="Скоро начнётся "+(next+1)+"-й урок"}else{$("nextText").textContent="Уроки на сегодня закончились";label="До следующего учебного дня"}}
