@@ -72,7 +72,7 @@ public class GoidaWidgetProvider extends AppWidgetProvider {
             boolean passed = !weekend && END[i] <= minute;
             String subject = DATA[day][i];
             if (passed || subject.isEmpty()) {
-                lessons.append("\n");
+                lessons.append("\u00A0\n");
             } else {
                 lessons.append(i == active ? "▶ " : "").append(i + 1).append(". ").append(subject).append("\n");
             }
