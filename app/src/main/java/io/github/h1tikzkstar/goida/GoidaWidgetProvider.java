@@ -141,7 +141,9 @@ public class GoidaWidgetProvider extends AppWidgetProvider {
         PendingIntent pi = PendingIntent.getBroadcast(context, 41, intent,
                 PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
         Calendar when = Calendar.getInstance();
-        when.add(Calendar.MINUTE, 1);
+        when.add(Calendar.DAY_OF_YEAR, 1);
+        when.set(Calendar.HOUR_OF_DAY, 0);
+        when.set(Calendar.MINUTE, 0);
         when.set(Calendar.SECOND, 0);
         when.set(Calendar.MILLISECOND, 0);
         alarm.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, when.getTimeInMillis(), pi);
