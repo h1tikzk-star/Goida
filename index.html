@@ -1,60 +1,97 @@
 <!doctype html>
 <html lang="ru">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
 <meta name="theme-color" content="#101827">
-<title>Расписание 8Б</title>
+<title>Goida</title>
 <style>
-:root{color-scheme:dark;--bg:#0b1220;--panel:#131e30;--panel2:#1a2940;--line:#2b3b54;--muted:#9aabc2;--text:#f4f7fb;--accent:#8bd5ca;--blue:#8eb8ff}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#1d3550 0,transparent 42%),var(--bg);color:var(--text);font:16px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
-main{max-width:1000px;margin:auto;padding:28px 18px 48px}.top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:22px}.eyebrow{color:var(--accent);font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:700}h1{font-size:clamp(28px,5vw,42px);line-height:1.1;margin:6px 0}.date{color:var(--muted);font-size:14px}.pill{border:1px solid var(--line);border-radius:999px;padding:8px 13px;color:var(--blue);font-size:13px;white-space:nowrap}
-.days{display:flex;gap:8px;overflow:auto;padding:2px 0 16px}.day{border:1px solid var(--line);background:var(--panel);color:var(--muted);border-radius:12px;padding:10px 15px;cursor:pointer;font:inherit;white-space:nowrap}.day[aria-pressed=true]{background:var(--accent);color:#10202a;border-color:var(--accent);font-weight:750}
-.layout{display:grid;grid-template-columns:1.15fr .85fr;gap:16px}.panel{background:linear-gradient(160deg,#17263b,var(--panel));border:1px solid var(--line);border-radius:20px;padding:20px;min-width:0}.panel h2{font-size:18px;margin:0 0 15px}.lesson{display:grid;grid-template-columns:38px 1fr auto;gap:12px;align-items:center;padding:12px 10px;border-bottom:1px solid #293950}.lesson:last-child{border:0}.num{width:30px;height:30px;border-radius:9px;background:var(--panel2);display:grid;place-items:center;color:var(--blue);font-weight:700;font-size:13px}.subject{font-weight:600}.room{font-size:12px;color:var(--muted);text-align:right}.times{font-variant-numeric:tabular-nums;color:var(--muted);font-size:13px;white-space:nowrap}.lesson.active{background:#1d3b46;border:1px solid #3e827e;border-radius:12px;color:#fff}.lesson.active .num{background:var(--accent);color:#10202a}.bell{display:flex;justify-content:space-between;gap:12px;padding:12px 4px;border-bottom:1px solid #293950}.bell:last-child{border:0}.bell strong{font-variant-numeric:tabular-nums}.kind{font-size:12px;color:var(--muted)}.count{grid-column:1/-1;background:linear-gradient(120deg,#1c3c4a,#1a2b45);border:1px solid #31566a;border-radius:20px;padding:20px;display:flex;align-items:center;justify-content:space-between;gap:14px}.count small{color:#b4c8d8}.count strong{display:block;font-size:clamp(32px,7vw,48px);font-variant-numeric:tabular-nums;letter-spacing:.03em}.next{font-weight:650}.note{font-size:12px;color:var(--muted);margin:16px 3px 0}.empty{color:var(--muted);padding:16px 8px}
-@media(max-width:700px){main{padding:22px 13px 36px}.layout{grid-template-columns:1fr}.count{grid-column:auto}.top{align-items:flex-start}.panel{padding:16px}}
+:root{color-scheme:dark;--bg:#101722;--card:#192433;--line:#2a394b;--text:#edf3fa;--muted:#91a1b5;--accent:#8bd5ca;--active:#244b4b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:13px/1.3 system-ui,-apple-system,Segoe UI,sans-serif}
+main{width:100%;max-width:520px;margin:0 auto;padding:9px}
+header{display:flex;align-items:center;justify-content:space-between;margin:0 1px 7px}
+h1{font-size:17px;margin:0;font-weight:750}.date{font-size:10px;color:var(--muted)}
+.days{display:flex;gap:4px;overflow-x:auto;margin:0 0 7px;padding:1px 0 4px;scrollbar-width:none}.days::-webkit-scrollbar{display:none}
+.day{flex:1;min-width:0;padding:6px 3px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--muted);font:inherit;font-size:12px}
+.day[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#10202a;font-weight:800}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:7px;align-items:start}
+.panel{min-width:0;background:var(--card);border:1px solid var(--line);border-radius:11px;padding:7px}
+h2{font-size:12px;margin:0 0 5px;color:var(--accent);font-weight:750}
+.item{display:grid;grid-template-columns:17px minmax(0,1fr) auto;gap:4px;align-items:center;min-height:24px;padding:3px 1px;border-bottom:1px solid #293647}
+.item:last-child{border-bottom:0}
+.n{color:var(--muted);font-size:10px;text-align:center}.name{overflow-wrap:anywhere;font-size:11px}.time{font-size:9px;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+.item.empty .name{color:transparent}.item.empty .n{color:#607086}
+.item.active{background:var(--active);border-radius:5px;border-bottom-color:transparent}.item.active .name,.item.active .time{color:#fff}
+.bell{display:flex;justify-content:space-between;gap:4px;min-height:24px;align-items:center;padding:3px 1px;border-bottom:1px solid #293647;font-size:10px}
+.bell:last-child{border:0}.bell .time{font-size:10px}.bell .kind{color:var(--muted);font-size:9px;text-align:right}
+.timer{margin-top:7px;background:#1b3440;border:1px solid #31515c;border-radius:10px;padding:8px 10px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.timer-label{font-size:10px;color:#b7cbd4}.next{font-size:11px;font-weight:650}.clock{font-size:24px;font-weight:800;letter-spacing:.03em;font-variant-numeric:tabular-nums;white-space:nowrap}
+@media(max-width:350px){main{padding:6px}.panel{padding:5px}.grid{gap:5px}.name{font-size:10px}.item{grid-template-columns:15px minmax(0,1fr) auto;gap:3px}.time{font-size:8px}.clock{font-size:21px}}
 </style>
 </head>
 <body><main>
-<header class="top"><div><div class="eyebrow">Школьный таймер</div><h1>Расписание 8Б</h1><div class="date" id="today"></div></div><div class="pill">40 минут · перемены 10 минут</div></header>
+<header><h1>Goida · 8Б</h1><div class="date" id="date"></div></header>
 <nav class="days" id="days" aria-label="Дни недели"></nav>
-<section class="layout">
-<article class="panel"><h2>Уроки на день</h2><div id="lessons"></div></article>
-<article class="panel"><h2>Время звонков</h2><div id="bells"></div></article>
-<section class="count"><div><small id="countLabel">До следующего звонка</small><div class="next" id="nextText">Загрузка…</div></div><strong id="timer">--:--</strong></section>
+<section class="grid">
+<article class="panel"><h2>Уроки</h2><div id="lessons"></div></article>
+<article class="panel"><h2>Звонки</h2><div id="bells"></div></article>
 </section>
-<p class="note">Расписание предметов перенесено с фотографии. Названия дней недели и порядок уроков можно изменить в коде; время звонков рассчитывается автоматически от 08:00.</p>
+<section class="timer"><div><div class="timer-label" id="timerLabel">До следующего урока</div><div class="next" id="nextText">—</div></div><div class="clock" id="clock">--:--</div></section>
 </main>
 <script>
+/* Пустая строка — свободная клетка: номер урока сохраняется, следующие предметы не сдвигаются. */
 const daysData=[
-{day:"Пн",lessons:["Русский язык","Литература","Алгебра / информатика","Химия","Химия","География","Технология"]},
-{day:"Вт",lessons:["Биология","Биология","География","Информатика / английский","Английский язык","Английский / геометрия","Русский язык"]},
-{day:"Ср",lessons:["Физкультура","Физкультура","История","Алгебра / биология","Алгебра / английский","МПС / алгебра","Алгебра (практика)","Геометрия"]},
-{day:"Чт",lessons:["Геометрия","Геометрия / английский","Музыка","История","История","ОБЖ"]},
-{day:"Пт",lessons:["Русский язык","Литература","Физика","Физика","Статистика / английский","Английский / статистика","Геометрия (практика)","Геометрия (практика)"]}
+{day:"Пн",lessons:["Русский 62","Литература 62","Алг/Информ","Химия","Химия","География","",""]},
+{day:"Вт",lessons:["","Технология","Биология","Биология","География","Инфор/англ","Англ/англ","Англ/геом"]},
+{day:"Ср",lessons:["Русский 62","Физкультура","Физкультура","История 56","Алгеб/биолог","Алгебра/англ","МПС/алгебра","Алгебра (пр)"]},
+{day:"Чт",lessons:["Геометрия (6)","Геом/англ 50","Музыка","История 56","История 56","ОБЖ","",""]},
+{day:"Пт",lessons:["Русский 62","Литература 62","Физика","Физика","Стат/англ","Англ/стат","Геометрия (п)","Геометрия (п)"]}
 ];
-const start=8*60, lesson=40, shortBreak=10, longBreak=20;
-const slots=[];let cursor=start;
-for(let i=0;i<8;i++){slots.push({start:cursor,end:cursor+lesson});cursor+=lesson+(i===2?longBreak:shortBreak)}
+const bellStart=8*60,lessonLength=40,breakShort=10,breakLong=20;
+const slots=[];let cursor=bellStart;
+for(let i=0;i<8;i++){slots.push({start:cursor,end:cursor+lessonLength});cursor+=lessonLength+(i===2?breakLong:breakShort)}
 const fmt=m=>String(Math.floor(m/60)).padStart(2,"0")+":"+String(m%60).padStart(2,"0");
-let selected=(new Date().getDay()+6)%7;if(selected>4)selected=0;
 const $=id=>document.getElementById(id);
+let todayIndex=(new Date().getDay()+6)%7;if(todayIndex>4)todayIndex=0;
+let selected=todayIndex;
+const nav=$("days");
+daysData.forEach((d,i)=>{const b=document.createElement("button");b.className="day";b.textContent=d.day;b.setAttribute("aria-pressed","false");b.onclick=()=>{selected=i;render();tick()};nav.append(b)});
 function render(){
- document.querySelectorAll(".day").forEach((b,i)=>b.setAttribute("aria-pressed",String(i===selected)));
- const data=daysData[selected];$("lessons").innerHTML="";$("bells").innerHTML="";
- data.lessons.forEach((name,i)=>{const s=slots[i];const row=document.createElement("div");row.className="lesson";row.id="lesson"+i;row.innerHTML='<span class="num">'+(i+1)+'</span><span class="subject"></span><span class="times">'+fmt(s.start)+'–'+fmt(s.end)+'</span>';row.querySelector(".subject").textContent=name;$("lessons").append(row)});
- slots.slice(0,data.lessons.length).forEach((s,i)=>{const row=document.createElement("div");row.className="bell";row.innerHTML="<span><strong>"+(i+1)+"-й урок</strong><br><span class='kind'>"+fmt(s.start)+"–"+fmt(s.end)+"</span></span><strong>"+(i===7?"Последний":i===2?"Перемена 20 мин":"Перемена 10 мин")+"</strong>";$("bells").append(row)});
+ [...nav.children].forEach((b,i)=>b.setAttribute("aria-pressed",String(i===selected)));
+ const data=daysData[selected];$("lessons").replaceChildren();$("bells").replaceChildren();
+ data.lessons.forEach((name,i)=>{
+  const s=slots[i],row=document.createElement("div");row.className="item"+(name?"":" empty");row.id="lesson"+i;
+  const n=document.createElement("span");n.className="n";n.textContent=i+1;
+  const subject=document.createElement("span");subject.className="name";subject.textContent=name||" ";
+  const time=document.createElement("span");time.className="time";time.textContent=fmt(s.start);
+  row.append(n,subject,time);$("lessons").append(row);
+ });
+ slots.forEach((s,i)=>{
+  const row=document.createElement("div");row.className="bell";
+  const left=document.createElement("span");left.textContent=(i+1)+" · "+fmt(s.start);
+  const right=document.createElement("span");right.className="kind";
+  right.textContent=fmt(s.end)+(i===7?"":" · "+(i===2?"20 мин":"10 мин"));
+  row.append(left,right);$("bells").append(row);
+ });
 }
-const nav=$("days");daysData.forEach((d,i)=>{const b=document.createElement("button");b.className="day";b.textContent=d.day;b.setAttribute("aria-pressed","false");b.onclick=()=>{selected=i;render();tick()};nav.append(b)});
 function tick(){
- const now=new Date(), minute=now.getHours()*60+now.getMinutes(), sec=now.getSeconds();
- $("today").textContent=now.toLocaleDateString("ru-RU",{weekday:"long",day:"numeric",month:"long"});
- const todaysSlots=slots.slice(0,daysData[selected].lessons.length);
- const current=todaysSlots.findIndex(s=>minute>=s.start&&minute<s.end);
- let target=null,label="";
- if(current>=0){target=slots[current].end*60;label="До конца "+(current+1)+"-го урока";$("nextText").textContent="Следующий звонок — перемена"}
- else {const next=todaysSlots.findIndex(s=>s.start>minute);if(next>=0){target=slots[next].start*60;label="До начала "+(next+1)+"-го урока";$("nextText").textContent="Скоро начнётся "+(next+1)+"-й урок"}else{$("nextText").textContent="Уроки на сегодня закончились";label="До следующего учебного дня"}}
- $("countLabel").textContent=label;
- if(target!==null){let remain=Math.max(0,target-(minute*60+sec));$("timer").textContent=String(Math.floor(remain/60)).padStart(2,"0")+":"+String(remain%60).padStart(2,"0")}else{$("timer").textContent="—"}
- todaysSlots.forEach((s,i)=>{const el=$("lesson"+i);if(el)el.classList.toggle("active",selected===(new Date().getDay()+6)%7&&minute>=s.start&&minute<s.end)});
+ const now=new Date(),minute=now.getHours()*60+now.getMinutes(),seconds=now.getSeconds();
+ $("date").textContent=now.toLocaleDateString("ru-RU",{weekday:"short",day:"numeric",month:"short"});
+ const lessons=daysData[selected].lessons;
+ const active=slots.findIndex((s,i)=>lessons[i]&&minute>=s.start&&minute<s.end);
+ let target=null,label="",next="";
+ if(active>=0){target=slots[active].end*60;label="До звонка";next="Урок "+(active+1)+" · "+lessons[active]}
+ else{
+  const upcoming=slots.findIndex((s,i)=>lessons[i]&&s.start>minute);
+  if(upcoming>=0){target=slots[upcoming].start*60;label="До начала";next="Урок "+(upcoming+1)+" · "+lessons[upcoming]}
+  else{label="";next="Уроки закончились"}
+ }
+ $("timerLabel").textContent=label;$("nextText").textContent=next;
+ if(target!==null){const remain=Math.max(0,target-(minute*60+seconds));$("clock").textContent=String(Math.floor(remain/60)).padStart(2,"0")+":"+String(remain%60).padStart(2,"0")}
+ else $("clock").textContent="—";
+ slots.forEach((s,i)=>{const el=$("lesson"+i);if(el)el.classList.toggle("active",selected===todayIndex&&i===active)});
 }
 render();tick();setInterval(tick,1000);
-</script></body></html>
+</script>
+</body></html>
