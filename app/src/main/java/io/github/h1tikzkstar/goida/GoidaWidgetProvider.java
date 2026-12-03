@@ -8,6 +8,7 @@ import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
 import android.os.SystemClock;
+import android.os.Build;
 import android.widget.RemoteViews;
 import java.util.Calendar;
 import java.util.Locale;
@@ -82,8 +83,10 @@ public class GoidaWidgetProvider extends AppWidgetProvider {
             targetTime.set(Calendar.SECOND, 0);
             targetTime.set(Calendar.MILLISECOND, 0);
             long remaining = Math.max(0, targetTime.getTimeInMillis()-now.getTimeInMillis());
+            if (Build.VERSION.SDK_INT >= 24) v.setChronometerCountDown(R.id.countdown, true);
             v.setChronometer(R.id.countdown, SystemClock.elapsedRealtime()+remaining, "%s", true);
         } else {
+            if (Build.VERSION.SDK_INT >= 24) v.setChronometerCountDown(R.id.countdown, false);
             v.setChronometer(R.id.countdown, SystemClock.elapsedRealtime(), "%s", false);
             v.setTextViewText(R.id.countdown, "—");
         }
