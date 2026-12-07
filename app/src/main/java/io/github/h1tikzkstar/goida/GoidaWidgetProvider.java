@@ -18,10 +18,9 @@ public class GoidaWidgetProvider extends AppWidgetProvider {
         {"Русский 62","Литература 62","Алг/информ","Химия","Химия","География","",""},
         {"","Технология","Биология","Биология","География","Инфо/англ","Англ/англ","Англ/геом"},
         {"Русский 62","Физкультура","Физкультура","История 56","Алгеб/биолог","Алгебра/англ","МПС/алгебра","Алгебра (пр)"},
-        {"Геометрия (6)","Геом/англ 50","Музыка","История 56","История 56","ОБЖ","",""},
+        {"","Геом/англ 50","Музыка","История 56","История 56","ОБЖ","",""},
         {"Русский 62","Литература 62","Физика","Физика","Стат/англ","Англ/стат","Геометрия (п)","Геометрия (п)"}
     };
-    private static final String[] DAYS = {"Пн","Вт","Ср","Чт","Пт"};
     private static final int[] START = new int[8];
     private static final int[] END = new int[8];
 
@@ -42,8 +41,10 @@ public class GoidaWidgetProvider extends AppWidgetProvider {
     @Override public void onReceive(Context context, Intent intent) {
         super.onReceive(context, intent);
         String action = intent.getAction();
-        if (ACTION_UPDATE.equals(action) || Intent.ACTION_BOOT_COMPLETED.equals(action)
-                || Intent.ACTION_TIME_CHANGED.equals(action) || Intent.ACTION_TIMEZONE_CHANGED.equals(action)) {
+        if (ACTION_UPDATE.equals(action)
+                || Intent.ACTION_BOOT_COMPLETED.equals(action)
+                || "android.intent.action.TIME_SET".equals(action)
+                || Intent.ACTION_TIMEZONE_CHANGED.equals(action)) {
             AppWidgetManager manager = AppWidgetManager.getInstance(context);
             int[] ids = manager.getAppWidgetIds(new ComponentName(context, GoidaWidgetProvider.class));
             for (int id : ids) updateOne(context, manager, id);
@@ -59,22 +60,23 @@ public class GoidaWidgetProvider extends AppWidgetProvider {
         int day = weekend ? 0 : dow - Calendar.MONDAY;
         int minute = now.get(Calendar.HOUR_OF_DAY) * 60 + now.get(Calendar.MINUTE);
 
-        String date = new SimpleDateFormat("EEE, d MMM", new Locale("ru")).format(now).toUpperCase(new Locale("ru"));
-        v.setTextViewText(R.id.widgetDay, "GOIDA · 8Б     " + date);
+        Locale ru = new Locale("ru");
+        String date = new SimpleDateFormat("EEEE, d MMMM", ru).format(now);
+        date = date.substring(0, 1).toUpperCase(ru) + date.substring(1);
+        v.setTextViewText(R.id.widgetDay, date);
 
         StringBuilder lessons = new StringBuilder();
         StringBuilder bells = new StringBuilder();
         for (int i = 0; i < 8; i++) {
-            boolean passed = !weekend && END[i] <= minute;
             String subject = DATA[day][i];
+            boolean passed = !weekend && END[i] <= minute;
             if (passed || subject.isEmpty()) {
                 lessons.append("\u00A0\n");
             } else {
                 lessons.append(i + 1).append(". ").append(subjectIcon(subject)).append(" ").append(subject).append("\n");
             }
-            bells.append(i + 1).append(". ").append(time(START[i])).append("–").append(time(END[i])).append("\n");
+            bells.append(time(START[i])).append("–").append(time(END[i])).append("\n");
         }
-
         v.setTextViewText(R.id.lessonsText, lessons.toString());
         v.setTextViewText(R.id.bellsText, bells.toString());
 
@@ -140,13 +142,34 @@ public class GoidaWidgetProvider extends AppWidgetProvider {
         Intent intent = new Intent(context, GoidaWidgetProvider.class).setAction(ACTION_UPDATE);
         PendingIntent pi = PendingIntent.getBroadcast(context, 41, intent,
                 PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
-        Calendar when = Calendar.getInstance();
-        when.add(Calendar.DAY_OF_YEAR, 1);
-        when.set(Calendar.HOUR_OF_DAY, 0);
-        when.set(Calendar.MINUTE, 0);
-        when.set(Calendar.SECOND, 0);
-        when.set(Calendar.MILLISECOND, 0);
-        alarm.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, when.getTimeInMillis(), pi);
+
+        Calendar now = Calendar.getInstance();
+        long nowMs = now.getTimeInMillis();
+        Calendar next = (Calendar) now.clone();
+        int dow = now.get(Calendar.DAY_OF_WEEK);
+        boolean weekend = dow == Calendar.SATURDAY || dow == Calendar.SUNDAY;
+        if (!weekend) {
+            for (int end : END) {
+                Calendar candidate = (Calendar) now.clone();
+                candidate.set(Calendar.HOUR_OF_DAY, end / 60);
+                candidate.set(Calendar.MINUTE, end % 60);
+                candidate.set(Calendar.SECOND, 5);
+                candidate.set(Calendar.MILLISECOND, 0);
+                if (candidate.getTimeInMillis() > nowMs) {
+                    next = candidate;
+                    break;
+                }
+            }
+        }
+        if (next.getTimeInMillis() <= nowMs) {
+            next = (Calendar) now.clone();
+            next.add(Calendar.DAY_OF_YEAR, 1);
+            next.set(Calendar.HOUR_OF_DAY, 0);
+            next.set(Calendar.MINUTE, 0);
+            next.set(Calendar.SECOND, 5);
+            next.set(Calendar.MILLISECOND, 0);
+        }
+        alarm.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, next.getTimeInMillis(), pi);
     }
 
     private static String time(int m) {
