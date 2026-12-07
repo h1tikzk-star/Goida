@@ -3,88 +3,103 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:padding="9dp"
-    android:background="#162433">
+    android:padding="13dp"
+    android:background="@drawable/widget_background">
 
-    <TextView
-        android:id="@+id/widgetDay"
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:gravity="start"
-        android:text="Понедельник, 7 декабря"
-        android:textColor="#D8E9F3"
-        android:textStyle="bold"
-        android:textSize="12sp"
-        android:includeFontPadding="false"
-        android:paddingBottom="7dp"/>
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingBottom="9dp">
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Расписание"
+            android:textColor="#F4F4F5"
+            android:textStyle="bold"
+            android:textSize="17sp"
+            android:includeFontPadding="false"/>
+        <TextView
+            android:id="@+id/widgetDate"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="end"
+            android:text="Понедельник, 7 декабря"
+            android:textColor="#929296"
+            android:textSize="10sp"
+            android:includeFontPadding="false"/>
+    </LinearLayout>
 
     <View
         android:layout_width="match_parent"
         android:layout_height="1dp"
-        android:background="#557F9BA8"/>
+        android:background="#38383B"/>
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"
         android:orientation="horizontal"
-        android:paddingTop="7dp">
+        android:paddingTop="9dp">
         <LinearLayout
             android:layout_width="0dp"
             android:layout_height="match_parent"
-            android:layout_weight="1.15"
+            android:layout_weight="1.25"
             android:orientation="vertical"
-            android:paddingEnd="4dp">
+            android:paddingEnd="5dp">
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="УРОКИ"
-                android:textColor="#A6E5DB"
+                android:textColor="#89898E"
+                android:textSize="9sp"
                 android:textStyle="bold"
-                android:textSize="11sp"
                 android:includeFontPadding="false"
-                android:paddingBottom="4dp"/>
+                android:paddingBottom="6dp"/>
             <TextView
                 android:id="@+id/lessonsText"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:gravity="top"
-                android:lineSpacingExtra="2dp"
+                android:text="08:00  Математика"
+                android:textColor="#F1F1F2"
+                android:textSize="11sp"
+                android:lineSpacingExtra="4dp"
                 android:lineSpacingMultiplier="1.0"
-                android:includeFontPadding="false"
-                android:text="Загрузка…"
-                android:textColor="#F4F7FB"
-                android:textSize="11sp"/>
+                android:includeFontPadding="false"/>
         </LinearLayout>
         <View
             android:layout_width="1dp"
             android:layout_height="match_parent"
-            android:background="#557F9BA8"/>
+            android:background="#38383B"/>
         <LinearLayout
             android:layout_width="0dp"
             android:layout_height="match_parent"
-            android:layout_weight="0.85"
+            android:layout_weight="0.9"
             android:orientation="vertical"
-            android:paddingStart="5dp">
+            android:paddingStart="8dp">
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="ЗВОНКИ"
-                android:textColor="#A6E5DB"
+                android:textColor="#89898E"
+                android:textSize="9sp"
                 android:textStyle="bold"
-                android:textSize="11sp"
                 android:includeFontPadding="false"
-                android:paddingBottom="4dp"/>
+                android:paddingBottom="6dp"/>
             <TextView
                 android:id="@+id/bellsText"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:gravity="top"
-                android:lineSpacingExtra="2dp"
+                android:text="08:00–08:40"
+                android:textColor="#C5C5C9"
+                android:textSize="10sp"
+                android:lineSpacingExtra="4dp"
                 android:lineSpacingMultiplier="1.0"
-                android:includeFontPadding="false"
-                android:textColor="#E1EAF2"
-                android:textSize="11sp"/>
+                android:includeFontPadding="false"/>
         </LinearLayout>
     </LinearLayout>
 </LinearLayout>
