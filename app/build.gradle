@@ -1,11 +1,9 @@
 plugins { id 'com.android.application' }
 
-import java.util.Base64
-
 def stableDebugKeystore = file("${projectDir}/goida-debug.keystore")
 def stableDebugKeystoreEncoded = file("${projectDir}/goida-debug.keystore.b64")
 if (!stableDebugKeystore.exists()) {
-    stableDebugKeystore.bytes = Base64.getDecoder().decode(stableDebugKeystoreEncoded.text.trim())
+    stableDebugKeystore.bytes = java.util.Base64.getDecoder().decode(stableDebugKeystoreEncoded.text.trim())
 }
 
 android {
