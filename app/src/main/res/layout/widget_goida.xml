@@ -3,20 +3,20 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:padding="8dp"
+    android:padding="9dp"
     android:background="#162433">
 
     <TextView
         android:id="@+id/widgetDay"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:gravity="center"
-        android:text="GOIDA · 8Б     ПН, 4 ДЕК"
-        android:textColor="#B9E8E0"
+        android:gravity="start"
+        android:text="Понедельник, 7 декабря"
+        android:textColor="#D8E9F3"
         android:textStyle="bold"
-        android:textSize="11sp"
+        android:textSize="12sp"
         android:includeFontPadding="false"
-        android:paddingBottom="6dp"/>
+        android:paddingBottom="7dp"/>
 
     <View
         android:layout_width="match_parent"
@@ -28,11 +28,11 @@
         android:layout_height="0dp"
         android:layout_weight="1"
         android:orientation="horizontal"
-        android:paddingTop="6dp">
+        android:paddingTop="7dp">
         <LinearLayout
             android:layout_width="0dp"
             android:layout_height="match_parent"
-            android:layout_weight="1"
+            android:layout_weight="1.15"
             android:orientation="vertical"
             android:paddingEnd="4dp">
             <TextView
@@ -43,18 +43,18 @@
                 android:textStyle="bold"
                 android:textSize="11sp"
                 android:includeFontPadding="false"
-                android:paddingBottom="3dp"/>
+                android:paddingBottom="4dp"/>
             <TextView
                 android:id="@+id/lessonsText"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:gravity="top"
-                android:lineSpacingExtra="1dp"
+                android:lineSpacingExtra="2dp"
                 android:lineSpacingMultiplier="1.0"
                 android:includeFontPadding="false"
                 android:text="Загрузка…"
                 android:textColor="#F4F7FB"
-                android:textSize="10.5sp"/>
+                android:textSize="11sp"/>
         </LinearLayout>
         <View
             android:layout_width="1dp"
@@ -63,7 +63,7 @@
         <LinearLayout
             android:layout_width="0dp"
             android:layout_height="match_parent"
-            android:layout_weight="1"
+            android:layout_weight="0.85"
             android:orientation="vertical"
             android:paddingStart="5dp">
             <TextView
@@ -74,17 +74,17 @@
                 android:textStyle="bold"
                 android:textSize="11sp"
                 android:includeFontPadding="false"
-                android:paddingBottom="3dp"/>
+                android:paddingBottom="4dp"/>
             <TextView
                 android:id="@+id/bellsText"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:gravity="top"
-                android:lineSpacingExtra="1dp"
+                android:lineSpacingExtra="2dp"
                 android:lineSpacingMultiplier="1.0"
                 android:includeFontPadding="false"
                 android:textColor="#E1EAF2"
-                android:textSize="10.5sp"/>
+                android:textSize="11sp"/>
         </LinearLayout>
     </LinearLayout>
 </LinearLayout>
