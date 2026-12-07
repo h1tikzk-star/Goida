@@ -25,12 +25,12 @@ public class GoidaWidgetProvider extends AppWidgetProvider {
     private static final int[] END = new int[8];
 
     static {
-        int t = 8 * 60;
-        for (int i = 0; i < 8; i++) {
-            START[i] = t;
-            END[i] = t + 40;
-            t += 40 + (i == 2 ? 20 : 10);
-        }
+        int[] starts = {8 * 60, 8 * 60 + 50, 9 * 60 + 40, 10 * 60 + 40,
+                11 * 60 + 40, 12 * 60 + 30, 13 * 60 + 20, 14 * 60 + 10};
+        int[] ends = {8 * 60 + 40, 9 * 60 + 30, 10 * 60 + 20, 11 * 60 + 20,
+                12 * 60 + 20, 13 * 60 + 10, 14 * 60, 14 * 60 + 50};
+        System.arraycopy(starts, 0, START, 0, 8);
+        System.arraycopy(ends, 0, END, 0, 8);
     }
 
     @Override public void onUpdate(Context context, AppWidgetManager manager, int[] ids) {
