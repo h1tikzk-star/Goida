@@ -44,7 +44,8 @@ public class GoidaWidgetProvider extends AppWidgetProvider {
         if (ACTION_UPDATE.equals(action)
                 || Intent.ACTION_BOOT_COMPLETED.equals(action)
                 || "android.intent.action.TIME_SET".equals(action)
-                || Intent.ACTION_TIMEZONE_CHANGED.equals(action)) {
+                || Intent.ACTION_TIMEZONE_CHANGED.equals(action)
+                || Intent.ACTION_MY_PACKAGE_REPLACED.equals(action)) {
             AppWidgetManager manager = AppWidgetManager.getInstance(context);
             int[] ids = manager.getAppWidgetIds(new ComponentName(context, GoidaWidgetProvider.class));
             for (int id : ids) updateOne(context, manager, id);
