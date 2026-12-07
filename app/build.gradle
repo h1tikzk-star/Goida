@@ -1,5 +1,13 @@
 plugins { id 'com.android.application' }
 
+import java.util.Base64
+
+def stableDebugKeystore = file("${projectDir}/goida-debug.keystore")
+def stableDebugKeystoreEncoded = file("${projectDir}/goida-debug.keystore.b64")
+if (!stableDebugKeystore.exists()) {
+    stableDebugKeystore.bytes = Base64.getDecoder().decode(stableDebugKeystoreEncoded.text.trim())
+}
+
 android {
     namespace 'io.github.h1tikzkstar.goida'
     compileSdk 35
@@ -7,7 +15,20 @@ android {
         applicationId 'io.github.h1tikzkstar.goida'
         minSdk 23
         targetSdk 35
-        versionCode 6
-        versionName '1.5'
+        versionCode 7
+        versionName '1.6'
+    }
+    signingConfigs {
+        debug {
+            storeFile stableDebugKeystore
+            storePassword 'android'
+            keyAlias 'androiddebugkey'
+            keyPassword 'android'
+        }
+    }
+    buildTypes {
+        debug {
+            signingConfig signingConfigs.debug
+        }
     }
 }
